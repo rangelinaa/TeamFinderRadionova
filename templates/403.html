@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Доступ запрещён{% endblock %}
+
+{% block content %}
+<div class="project-container">
+    <h2 class="project-title">Доступ запрещён</h2>
+    <p class="project-subtitle">У вас нет прав для просмотра этой страницы.</p>
+    <p><a href="{% url 'projects:list' %}" class="black-button" style="display:inline-flex">На главную</a></p>
+</div>
+{% endblock %}

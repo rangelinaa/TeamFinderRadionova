@@ -1,0 +1,42 @@
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 36px 0 12px;
+}
+
+.pagination-link,
+.pagination-ellipsis {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.pagination-link {
+    background: white;
+    border: 1px solid #ddd;
+    color: #111827;
+}
+
+a.pagination-link:hover {
+    border-color: #000;
+}
+
+.pagination-link.active {
+    background: #000;
+    border-color: #000;
+    color: white;
+    font-weight: 600;
+}
+
+.pagination-ellipsis {
+    color: #666;
+}
