@@ -2,9 +2,9 @@ import re
 
 from django.core.exceptions import ValidationError
 
-PHONE_RE = re.compile(r"^(?:\+7|8)\d{10}$")
+from team_finder.constants import PHONE_ERROR, PHONE_PATTERN
 
-PHONE_ERROR = "Введите номер телефона в формате 8XXXXXXXXXX или +7XXXXXXXXXX."
+PHONE_RE = re.compile(PHONE_PATTERN)
 
 
 def validate_phone(value):

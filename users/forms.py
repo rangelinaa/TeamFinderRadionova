@@ -1,14 +1,19 @@
 from django import forms
 from django.contrib.auth import authenticate
+from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import UploadedFile
 
-from .models import User
-from .validators import PHONE_ERROR, normalize_phone, validate_phone
+from team_finder.constants import (
+    ALLOWED_AVATAR_FORMATS,
+    MAX_AVATAR_SIZE,
+    PHONE_ERROR,
+    USER_ABOUT_MAX_LENGTH,
+)
 
-MAX_AVATAR_SIZE = 5 * 1024 * 1024
-ALLOWED_AVATAR_FORMATS = {"JPEG", "PNG", "GIF", "WEBP"}
+from .models import User
+from .validators import normalize_phone, validate_phone
 
 
 class RegisterForm(forms.ModelForm):
@@ -20,11 +25,6 @@ class RegisterForm(forms.ModelForm):
     class Meta:
         model = User
         fields = ("name", "surname", "email")
-        labels = {
-            "name": "Имя",
-            "surname": "Фамилия",
-            "email": "Электронная почта",
-        }
 
     def clean_email(self):
         email = self.cleaned_data["email"].strip().lower()
@@ -89,19 +89,11 @@ class ProfileForm(forms.ModelForm):
     class Meta:
         model = User
         fields = ("name", "surname", "avatar", "about", "phone", "github_url")
-        labels = {
-            "name": "Имя",
-            "surname": "Фамилия",
-            "avatar": "Аватар",
-            "about": "О себе",
-            "phone": "Телефон",
-            "github_url": "Ссылка на GitHub",
-        }
         widgets = {
             "avatar": forms.FileInput(
                 attrs={"accept": "image/png,image/jpeg,image/gif,image/webp"}
             ),
-            "about": forms.Textarea(attrs={"rows": 3, "maxlength": 256}),
+            "about": forms.Textarea(attrs={"rows": 3, "maxlength": USER_ABOUT_MAX_LENGTH}),
             "phone": forms.TextInput(attrs={"placeholder": "+7XXXXXXXXXX", "type": "tel"}),
             "github_url": forms.URLInput(attrs={"placeholder": "https://github.com/username"}),
         }
@@ -143,3 +135,15 @@ class ProfileForm(forms.ModelForm):
         ):
             user.avatar.storage.delete(self._old_avatar_name)
         return user
+
+
+class AdminUserCreationForm(UserCreationForm):
+    class Meta(UserCreationForm.Meta):
+        model = User
+        fields = ("email", "name", "surname")
+
+
+class AdminUserChangeForm(UserChangeForm):
+    class Meta(UserChangeForm.Meta):
+        model = User
+        fields = "__all__"

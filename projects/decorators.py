@@ -1,4 +1,5 @@
 from functools import wraps
+from http import HTTPStatus
 
 from django.http import JsonResponse
 
@@ -9,7 +10,7 @@ def json_login_required(view):
         if not request.user.is_authenticated:
             return JsonResponse(
                 {"status": "error", "message": "Войдите в аккаунт или зарегистрируйтесь."},
-                status=401,
+                status=HTTPStatus.UNAUTHORIZED,
             )
         return view(request, *args, **kwargs)
 

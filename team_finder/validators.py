@@ -3,7 +3,7 @@ from urllib.parse import urlparse
 from django.core.exceptions import ValidationError
 from django.core.validators import URLValidator
 
-GITHUB_HOSTS = {"github.com", "www.github.com"}
+from .constants import GITHUB_HOSTS
 
 _url_validator = URLValidator(schemes=["http", "https"])
 

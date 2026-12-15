@@ -31,7 +31,7 @@ def register_view(request):
     if request.user.is_authenticated:
         return redirect("projects:list")
     form = RegisterForm(request.POST or None)
-    if request.method == "POST" and form.is_valid():
+    if form.is_valid():
         form.save()
         return redirect("users:login")
     return render(request, "users/register.html", {"form": form})
@@ -41,7 +41,7 @@ def login_view(request):
     if request.user.is_authenticated:
         return redirect("projects:list")
     form = LoginForm(request.POST or None, request=request)
-    if request.method == "POST" and form.is_valid():
+    if form.is_valid():
         login(request, form.user)
         next_url = request.POST.get("next") or request.GET.get("next")
         if next_url and url_has_allowed_host_and_scheme(
@@ -84,7 +84,7 @@ def user_detail(request, user_id):
 @login_required
 def edit_profile(request):
     form = ProfileForm(request.POST or None, request.FILES or None, instance=request.user)
-    if request.method == "POST" and form.is_valid():
+    if form.is_valid():
         user = form.save()
         return redirect("users:detail", user_id=user.pk)
     return render(request, "users/edit_profile.html", {"form": form})
@@ -93,7 +93,7 @@ def edit_profile(request):
 @login_required
 def change_password(request):
     form = PasswordChangeForm(request.user, request.POST or None)
-    if request.method == "POST" and form.is_valid():
+    if form.is_valid():
         user = form.save()
         update_session_auth_hash(request, user)
         return redirect("users:detail", user_id=user.pk)

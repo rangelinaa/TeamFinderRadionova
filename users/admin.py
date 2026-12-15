@@ -1,20 +1,8 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
-from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 
+from .forms import AdminUserChangeForm, AdminUserCreationForm
 from .models import User
-
-
-class AdminUserCreationForm(UserCreationForm):
-    class Meta(UserCreationForm.Meta):
-        model = User
-        fields = ("email", "name", "surname")
-
-
-class AdminUserChangeForm(UserChangeForm):
-    class Meta(UserChangeForm.Meta):
-        model = User
-        fields = "__all__"
 
 
 @admin.register(User)

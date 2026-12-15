@@ -2,7 +2,7 @@ from urllib.parse import urlencode
 
 from django.core.paginator import Paginator
 
-ITEMS_PER_PAGE = 12
+from .constants import ITEMS_PER_PAGE
 
 
 def paginate(request, queryset, per_page=ITEMS_PER_PAGE):
